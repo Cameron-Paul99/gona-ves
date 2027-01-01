@@ -1,0 +1,240 @@
+:root {
+  --paper: #f4efe6;
+  --card: #fffdf8;
+  --ink: #1c1915;
+  --muted: #6d6458;
+  --line: #e4d9c8;
+  --accent: #c2410c;
+  --accent-soft: #f3d3c4;
+  --nav: #1c1915;
+  --nav-text: #f4efe6;
+  --shadow: 0 10px 30px rgba(28, 25, 21, 0.08);
+  font-family: Inter, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+body {
+  min-height: 100dvh;
+}
+
+a {
+  color: inherit;
+}
+
+.app {
+  max-width: 42rem;
+  margin: 0 auto;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+.topbar,
+.bottom-nav {
+  position: sticky;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  background: var(--nav);
+  color: var(--nav-text);
+}
+
+.topbar {
+  top: 0;
+}
+
+.brand {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.sample-tag,
+.eyebrow,
+.muted,
+.handle {
+  color: var(--muted);
+}
+
+.sample-tag {
+  margin: 0;
+  color: #d8cbb8;
+  font-size: 0.85rem;
+}
+
+.panel {
+  padding: 1.25rem 1rem 6rem;
+}
+
+h1 {
+  margin: 0.2rem 0 1rem;
+  font-size: 1.8rem;
+}
+
+.composer,
+.post,
+.thread-link,
+.thread {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.composer,
+.post {
+  padding: 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.composer {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.composer label {
+  font-weight: 600;
+}
+
+textarea {
+  width: 100%;
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  padding: 0.75rem;
+  font: inherit;
+  background: #fff;
+}
+
+button,
+.more {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.65rem 1rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.composer button,
+.more {
+  justify-self: start;
+  background: var(--accent);
+  color: white;
+}
+
+.post-head {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 0.7rem;
+}
+
+.avatar {
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.handle {
+  display: block;
+  font-size: 0.9rem;
+}
+
+.post p {
+  margin: 0 0 0.9rem;
+  line-height: 1.5;
+}
+
+.like {
+  background: #f6f0e6;
+  color: var(--ink);
+}
+
+.like.is-liked {
+  background: var(--accent);
+  color: white;
+}
+
+.more .htmx-indicator,
+.htmx-request .more-label {
+  display: none;
+}
+
+.htmx-request .more .htmx-indicator,
+.more.htmx-request .htmx-indicator {
+  display: inline;
+}
+
+.thread-list,
+.stack,
+.thread {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.thread-link {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1rem;
+  text-decoration: none;
+}
+
+.thread {
+  padding: 1rem;
+}
+
+.bubble {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.9rem;
+  background: #f6f0e6;
+}
+
+.bubble.mine {
+  background: var(--accent-soft);
+}
+
+.bottom-nav {
+  bottom: 0;
+  justify-content: space-around;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: #d8cbb8;
+  font-weight: 600;
+}
+
+.nav-link.is-active {
+  color: white;
+}
+
+.error {
+  color: #9f1239;
+}
+
+@media (min-width: 720px) {
+  .app {
+    border-left: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+  }
+}
